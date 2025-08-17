@@ -1,0 +1,66 @@
+<div class="stat-card" [class.loading]="isLoading" [class.error]="hasError">
+  <div class="stat-icon">
+    <i [class]="getIconClass()" [class.spinning]="isLoading"></i>
+  </div>
+  <div class="stat-content">
+    <h6>Usuarios</h6>
+    
+    <!-- Contenido normal -->
+    <p class="stat-number" *ngIf="!isLoading && !hasError">
+      {{ formatNumber(estadistica.usuariosActivos) }}/{{ formatNumber(estadistica.totalUsuarios) }}
+    </p>
+    
+    <!-- Loading -->
+    <p class="stat-number text-muted" *ngIf="isLoading">
+      <span class="loading-dots">...</span>
+    </p>
+    
+    <!-- Error -->
+    <p class="stat-number text-danger" *ngIf="hasError">
+      Error
+    </p>
+    
+    <small class="text-muted">Activos</small>
+    
+    <!-- Información adicional -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalUsuarios > 0">
+      <!-- Porcentaje de actividad -->
+      <small [class]="'badge-activity ' + getActivityClass()">
+        <i [class]="getActivityIcon()"></i>
+        {{ formatPercentage(estadistica.porcentajeActividad) }}
+      </small>
+      
+      <!-- Promedio último login -->
+      <small class="text-info ms-2">
+        <i class="bi bi-clock-history"></i>
+        Prom: {{ formatDays(estadistica.promedioUltimoLogin) }}
+      </small>
+      
+      <!-- Usuarios inactivos (si hay) -->
+      <small class="text-warning ms-2" *ngIf="estadistica.usuariosInactivos > 0">
+        <i class="bi bi-person-x"></i>
+        {{ estadistica.usuariosInactivos }} inactivos
+      </small>
+      
+      <!-- Indicador general de actividad -->
+      <small [class]="'d-block mt-1 activity-status ' + getActivityClass()">
+        <i [class]="getActivityIcon()"></i>
+        Actividad: {{ getActivityMessage() }}
+      </small>
+      
+      <!-- Usuario más frecuente -->
+      <small class="text-primary d-block mt-1" *ngIf="estadistica.usuarioMasFrecuente">
+        <i class="bi bi-star-fill"></i>
+        {{ estadistica.usuarioMasFrecuente }}
+      </small>
+    </div>
+
+    <!-- Mensaje cuando no hay usuarios -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalUsuarios === 0">
+      <small class="text-muted">
+        <i class="bi bi-person-plus"></i>
+        Sin usuarios registrados
+      </small>
+    </div>
+  </div>
+</div>

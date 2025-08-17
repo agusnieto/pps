@@ -1,0 +1,61 @@
+<div class="chart-container">
+  
+  <!-- Header -->
+  <div class="chart-header">
+    <h5 class="chart-title">
+      <i class="bi bi-graph-up"></i>
+      Ventas por Mes
+    </h5>
+    <div class="chart-summary" *ngIf="totalVentas > 0">
+      <span class="summary-item">
+        <strong>${{ totalVentas | number:'1.0-0' }}</strong>
+        <small>Total</small>
+      </span>
+      <span class="summary-item">
+        <strong>{{ totalFacturas }}</strong>
+        <small>Facturas</small>
+      </span>
+    </div>
+  </div>
+
+  <!-- Chart Canvas -->
+  <div class="chart-wrapper">
+    <canvas #chartCanvas 
+            width="400" 
+            height="200"
+            [style.display]="isLoading ? 'none' : 'block'">
+    </canvas>
+    
+    <!-- Loading -->
+    <div class="chart-loading" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando datos...</span>
+      </div>
+      <p class="mt-2 text-muted">Analizando ventas...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="chart-error" *ngIf="hasError">
+      <i class="bi bi-exclamation-triangle text-warning"></i>
+      <p class="mt-2 text-muted">Error cargando datos de ventas</p>
+      <button class="btn btn-sm btn-outline-primary" (click)="loadData()">
+        <i class="bi bi-arrow-clockwise"></i> Reintentar
+      </button>
+    </div>
+
+    <!-- No Data -->
+    <div class="chart-no-data" *ngIf="!isLoading && !hasError && ventasData.length === 0">
+      <i class="bi bi-bar-chart text-muted"></i>
+      <p class="mt-2 text-muted">No hay datos de ventas disponibles</p>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <div class="chart-footer" *ngIf="ventasData.length > 0">
+    <small class="text-muted">
+      <i class="bi bi-info-circle"></i>
+      Últimos {{ ventasData.length }} meses con actividad
+    </small>
+  </div>
+  
+</div>

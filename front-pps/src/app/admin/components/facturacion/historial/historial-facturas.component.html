@@ -1,0 +1,440 @@
+<div class="container-fluid">
+  
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">
+      <i class="fas fa-file-invoice me-2"></i>Historial de Facturación
+    </h2>
+    <div class="text-muted">
+      <small>Gestión de facturas y cancelaciones</small>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">
+        <i class="fas fa-filter me-2"></i>Filtros de Búsqueda
+      </h5>
+      <button 
+        class="btn btn-sm btn-outline-secondary"
+        (click)="toggleFiltros()">
+        {{ mostrarFiltros ? 'Ocultar' : 'Mostrar' }}
+      </button>
+    </div>
+    
+    <div class="card-body" [class.d-none]="!mostrarFiltros">
+      <form [formGroup]="filtrosForm" class="row g-3">
+        
+        <!-- Usuario/Vendedor -->
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Vendedor</label>
+          <select class="form-select" formControlName="usuarioId">
+            <option value="">Todos los vendedores</option>
+            <option *ngFor="let usuario of usuarios" [value]="usuario.id">
+              {{ getUsuarioDisplay(usuario) }}
+            </option>
+          </select>
+        </div>
+        
+        <!-- Sede -->
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Sede</label>
+          <select class="form-select" formControlName="sedeId">
+            <option value="">Todas las sedes</option>
+            <option *ngFor="let sede of sedes" [value]="sede.id">
+              {{ sede.direccion }}
+            </option>
+          </select>
+        </div>
+        
+        <!-- Forma de Pago -->
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Forma de Pago</label>
+          <select class="form-select" formControlName="formaPagoId">
+            <option value="">Todas las formas</option>
+            <option *ngFor="let forma of formasPago" [value]="forma.id">
+              {{ forma.nombre }}
+            </option>
+          </select>
+        </div>
+        
+        <!-- Estado -->
+        <div class="col-md-6 col-lg-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" formControlName="activo">
+            <option value="">Todos los estados</option>
+            <option value="true">Facturadas</option>
+            <option value="false">Canceladas</option>
+          </select>
+        </div>
+        
+        <!-- Fecha Desde -->
+        <div class="col-md-6 col-lg-4">
+          <label class="form-label">Fecha Desde</label>
+          <input 
+            type="date" 
+            class="form-control" 
+            formControlName="fechaDesde">
+        </div>
+        
+        <!-- Fecha Hasta -->
+        <div class="col-md-6 col-lg-4">
+          <label class="form-label">Fecha Hasta</label>
+          <input 
+            type="date" 
+            class="form-control" 
+            formControlName="fechaHasta">
+        </div>
+        
+        <!-- Botones -->
+        <div class="col-lg-4 d-flex align-items-end">
+          <button 
+            type="button" 
+            class="btn btn-primary me-2"
+            (click)="aplicarFiltros()"
+            [disabled]="cargando">
+            <i class="fas fa-search me-2"></i>Filtrar
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-outline-secondary"
+            (click)="limpiarFiltros()"
+            [disabled]="cargando">
+            <i class="fas fa-eraser me-2"></i>Limpiar
+          </button>
+        </div>
+        
+      </form>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2">Cargando historial de facturas...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    {{ error }}
+  </div>
+
+  <!-- TABLA DE FACTURAS -->
+  <div *ngIf="!cargando && !error" class="card">
+    <div class="card-body p-0">
+      
+      <!-- Info de resultados -->
+      <div class="px-3 py-2 bg-light border-bottom">
+        <small class="text-muted">
+          Mostrando {{ facturas.length }} de {{ totalFacturas }} facturas
+        </small>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          
+          <thead class="table-light">
+            <tr>
+              <th width="8%">Nro</th>
+              <th width="15%">Fecha</th>
+              <th width="20%">Vendedor</th>
+              <th width="15%">Forma de Pago</th>
+              <th width="15%">Sede</th>
+              <th width="12%">Total</th>
+              <th width="10%">Estado</th>
+              <th width="15%">Acciones</th>
+            </tr>
+          </thead>
+          
+          <tbody>
+            <tr *ngFor="let factura of facturas; trackBy: trackByFacturaId">
+              
+              <!-- Número de factura -->
+              <td>
+                <span class="badge bg-secondary fs-6">#{{ factura.id }}</span>
+              </td>
+              
+              <!-- Fecha -->
+              <td>
+                <div>
+                  <div class="fw-bold">{{ formatearFecha(factura.fecha) }}</div>
+                  <small class="text-muted">{{ getDescripcionContenido(factura) }}</small>
+                </div>
+              </td>
+              
+              <!-- Vendedor -->
+              <td>
+                <div>
+                  <div class="fw-bold">{{ getUsuarioDisplay(factura.usuario) }}</div>
+                  <small class="text-muted" *ngIf="factura.usuario.rol">
+                    <i class="fas fa-user-tag me-1"></i>{{ factura.usuario.rol.nombre }}
+                  </small>
+                </div>
+              </td>
+              
+              <!-- Forma de Pago -->
+              <td>
+                <span class="badge bg-info">{{ factura.formaPago.nombre }}</span>
+              </td>
+              
+              <!-- Sede -->
+              <td>
+                <div>
+                  <div class="fw-bold">{{ factura.sede.nombre }}</div>
+                  <small class="text-muted">{{ factura.sede.direccion }}</small>
+                </div>
+              </td>
+              
+              <!-- Total -->
+              <td>
+                <span class="fw-bold text-success fs-5">
+                  ${{ calcularTotal(factura).toLocaleString() }}
+                </span>
+              </td>
+              
+              <!-- Estado -->
+              <td>
+                <span class="badge" [class]="getEstadoBadgeClass(factura.activo)">
+                  {{ getEstadoTexto(factura.activo) }}
+                </span>
+              </td>
+              
+              <!-- Acciones -->
+              <td>
+                <div class="btn-group btn-group-sm">
+                    
+                    <!-- Ver Detalle -->
+                    <button 
+                    class="btn btn-outline-info"
+                    (click)="verDetalle(factura)"
+                    title="Ver detalle">
+                    <i class="fas fa-eye"></i>
+                    </button>
+                    
+                    <!-- Cancelar Factura -->
+                    <button 
+                    class="btn"
+                    [class.btn-outline-danger]="puedeCancelar(factura)"
+                    [class.btn-outline-secondary]="!puedeCancelar(factura)"
+                    [disabled]="!puedeCancelar(factura)"
+                    (click)="cancelarFactura(factura)"
+                    [title]="getTituloCancelar(factura)">
+                    <i class="fas fa-times"></i>
+                    </button>
+                    
+                </div>
+              </td>
+              
+            </tr>
+            
+            <!-- Sin resultados -->
+            <tr *ngIf="facturas.length === 0">
+              <td colspan="8" class="text-center py-4 text-muted">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p class="mb-0">No se encontraron facturas con los filtros aplicados</p>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- PAGINACIÓN -->
+  <nav *ngIf="totalPaginas > 1" class="mt-4">
+    <ul class="pagination justify-content-center">
+      
+      <!-- Anterior -->
+      <li class="page-item" [class.disabled]="paginaActual === 0">
+        <button class="page-link" (click)="irAPagina(paginaActual - 1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+      </li>
+      
+      <!-- Páginas -->
+      <li 
+        *ngFor="let pagina of obtenerPaginasVisibles()" 
+        class="page-item"
+        [class.active]="pagina === paginaActual">
+        <button class="page-link" (click)="irAPagina(pagina)">
+          {{ pagina + 1 }}
+        </button>
+      </li>
+      
+      <!-- Siguiente -->
+      <li class="page-item" [class.disabled]="paginaActual === totalPaginas - 1">
+        <button class="page-link" (click)="irAPagina(paginaActual + 1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </li>
+      
+    </ul>
+  </nav>
+
+</div>
+
+<!-- MODAL DE DETALLE -->
+<div 
+  class="modal fade" 
+  [class.show]="mostrarModalDetalle"
+  [style.display]="mostrarModalDetalle ? 'block' : 'none'"
+  tabindex="-1">
+  
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content" *ngIf="facturaDetalle">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fas fa-file-invoice me-2"></i>
+          Detalle de Factura #{{ facturaDetalle.id }}
+        </h5>
+        <button class="btn-close" (click)="cerrarModalDetalle()"></button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="row">
+          
+          <!-- INFO GENERAL -->
+          <div class="col-md-6">
+            <h6><i class="fas fa-info-circle me-2"></i>Información General</h6>
+            <table class="table table-sm">
+              <tr>
+                <td><strong>Fecha:</strong></td>
+                <td>{{ formatearFecha(facturaDetalle.fecha) }}</td>
+              </tr>
+              <tr>
+                <td><strong>Vendedor:</strong></td>
+                <td>{{ getUsuarioDisplay(facturaDetalle.usuario) }}</td>
+              </tr>
+              <tr>
+                <td><strong>Sede:</strong></td>
+                <td>{{ facturaDetalle.sede.nombre }} - {{ facturaDetalle.sede.direccion }}</td>
+              </tr>
+              <tr>
+                <td><strong>Forma de Pago:</strong></td>
+                <td>{{ facturaDetalle.formaPago.nombre }}</td>
+              </tr>
+              <tr>
+                <td><strong>Estado:</strong></td>
+                <td>
+                  <span class="badge" [class]="getEstadoBadgeClass(facturaDetalle.activo)">
+                    {{ getEstadoTexto(facturaDetalle.activo) }}
+                  </span>
+                </td>
+              </tr>
+            </table>
+          </div>
+          
+          <!-- DATOS DEL CLIENTE -->
+          <div class="col-md-6" *ngIf="facturaDetalle.clienteNombre || facturaDetalle.clienteEmail">
+            <h6><i class="fas fa-user me-2"></i>Datos del Cliente</h6>
+            <table class="table table-sm">
+              <tr *ngIf="facturaDetalle.clienteNombre">
+                <td><strong>Nombre:</strong></td>
+                <td>{{ facturaDetalle.clienteNombre }} {{ facturaDetalle.clienteApellido }}</td>
+              </tr>
+              <tr *ngIf="facturaDetalle.clienteDocumento">
+                <td><strong>Documento:</strong></td>
+                <td>{{ facturaDetalle.clienteDocumento }}</td>
+              </tr>
+              <tr *ngIf="facturaDetalle.clienteEmail">
+                <td><strong>Email:</strong></td>
+                <td>{{ facturaDetalle.clienteEmail }}</td>
+              </tr>
+              <tr *ngIf="facturaDetalle.clienteTelefono">
+                <td><strong>Teléfono:</strong></td>
+                <td>{{ facturaDetalle.clienteTelefono }}</td>
+              </tr>
+            </table>
+          </div>
+          
+        </div>
+        
+        <!-- PRODUCTOS -->
+        <div *ngIf="facturaDetalle.detalles && facturaDetalle.detalles.length > 0" class="mt-4">
+          <h6><i class="fas fa-shopping-cart me-2"></i>Productos Vendidos</h6>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Precio Unit.</th>
+                  <th>Cantidad</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let detalle of facturaDetalle.detalles">
+                  <td>{{ detalle.producto.nombre }}</td>
+                  <td>${{ detalle.precio.toLocaleString() }}</td>
+                  <td>{{ detalle.cantidad }}</td>
+                  <td class="fw-bold">${{ (detalle.precio * detalle.cantidad).toLocaleString() }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <!-- SERVICIOS -->
+        <div *ngIf="facturaDetalle.reparaciones && facturaDetalle.reparaciones.length > 0" class="mt-4">
+          <h6><i class="fas fa-tools me-2"></i>Servicios de Reparación</h6>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Trabajos</th>
+                  <th>Detalles</th>
+                  <th>Fecha Entrega</th>
+                  <th>Precio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let reparacion of facturaDetalle.reparaciones">
+                  <td>
+                    <span *ngFor="let trabajo of reparacion.trabajos" 
+                          class="badge bg-secondary me-1">
+                      {{ trabajo.nombre }}
+                    </span>
+                  </td>
+                  <td>{{ reparacion.detalles }}</td>
+                  <td>{{ formatearFecha(reparacion.fechaEntrega!) }}</td>
+                  <td class="fw-bold">${{ reparacion.precio?.toLocaleString() || 0 }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <!-- TOTAL -->
+        <div class="mt-4 text-end">
+          <h4>
+            <span class="badge bg-success fs-5">
+              Total: ${{ calcularTotal(facturaDetalle).toLocaleString() }}
+            </span>
+          </h4>
+        </div>
+        
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="cerrarModalDetalle()">
+          Cerrar
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Modal backdrop -->
+<div 
+  *ngIf="mostrarModalDetalle" 
+  class="modal-backdrop fade show"
+  (click)="cerrarModalDetalle()">
+</div>

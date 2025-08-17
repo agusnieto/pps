@@ -1,0 +1,23 @@
+.navbar {
+  background-color: rgba(0, 0, 0, 0.90);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  backdrop-filter: blur(6px);
+}
+
+.nav-link:hover {
+  text-shadow: 0 0 4px #fff;
+  transition: text-shadow 0.2s ease;
+}
+
+.navbar-brand i {
+  color: #ff0066;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.navbar-brand i:hover {
+  color: #fff;
+  text-shadow: 0 0 6px #ff0066;
+}

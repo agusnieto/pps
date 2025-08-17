@@ -1,0 +1,62 @@
+<div class="chart-container">
+  
+  <!-- Header -->
+  <div class="chart-header">
+    <h5 class="chart-title">
+      <i class="bi bi-tools"></i>
+      Servicios por Luthier
+    </h5>
+    <div class="chart-summary" *ngIf="totalServicios > 0">
+      <span class="summary-item">
+        <strong>{{ totalServicios }}</strong>
+        <small>Servicios</small>
+      </span>
+      <span class="summary-item">
+        <strong>{{ totalLuthiers }}</strong>
+        <small>Luthiers</small>
+      </span>
+      <span class="summary-item">
+        <strong>${{ ingresoTotal | number:'1.0-0' }}</strong>
+        <small>Ingresos</small>
+      </span>
+    </div>
+  </div>
+
+  <!-- Chart Canvas -->
+  <div class="chart-wrapper">
+    <canvas #chartCanvas 
+            width="400" 
+            height="350"
+            [style.display]="isLoading ? 'none' : 'block'">
+    </canvas>
+    
+    <!-- Loading -->
+    <div class="chart-loading" *ngIf="isLoading">
+      <div class="spinner-border text-warning" role="status">
+        <span class="visually-hidden">Cargando datos...</span>
+      </div>
+      <p class="mt-2 text-muted">Analizando servicios de luthiers...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="chart-error" *ngIf="hasError">
+      <i class="bi bi-exclamation-triangle text-warning"></i>
+      <p class="mt-2 text-muted">Error cargando datos de servicios</p>
+      <button class="btn btn-sm btn-outline-warning" (click)="loadData()">
+        <i class="bi bi-arrow-clockwise"></i> Reintentar
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <div class="chart-footer" *ngIf="luthierData.length > 0">
+    <div class="top-luthier" *ngIf="getLuthierMasProductivo() as topLuthier">
+      <small class="text-muted">
+        <i class="bi bi-star-fill"></i>
+        Más productivo: <strong>{{ topLuthier.luthierNombre }}</strong> 
+        ({{ topLuthier.cantidadServicios }} servicios)
+      </small>
+    </div>
+  </div>
+  
+</div>

@@ -1,0 +1,68 @@
+<div class="chart-container">
+  
+  <!-- Header -->
+  <div class="chart-header">
+    <h5 class="chart-title">
+      <i class="bi bi-credit-card"></i>
+      Métodos de Pago
+    </h5>
+    <div class="chart-summary" *ngIf="montoTotal > 0">
+      <span class="summary-item">
+        <strong>${{ montoTotal | number:'1.0-0' }}</strong>
+        <small>Total</small>
+      </span>
+      <span class="summary-item">
+        <strong>{{ totalFacturas }}</strong>
+        <small>Facturas</small>
+      </span>
+      <span class="summary-item">
+        <strong>{{ metodosUnicos }}</strong>
+        <small>Métodos</small>
+      </span>
+    </div>
+  </div>
+
+  <!-- Chart Canvas -->
+  <div class="chart-wrapper">
+    <canvas #chartCanvas 
+            width="400" 
+            height="400"
+            [style.display]="isLoading ? 'none' : 'block'">
+    </canvas>
+    
+    <!-- Loading -->
+    <div class="chart-loading" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando datos...</span>
+      </div>
+      <p class="mt-2 text-muted">Analizando métodos de pago...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="chart-error" *ngIf="hasError">
+      <i class="bi bi-exclamation-triangle text-warning"></i>
+      <p class="mt-2 text-muted">Error cargando datos de métodos de pago</p>
+      <button class="btn btn-sm btn-outline-primary" (click)="loadData()">
+        <i class="bi bi-arrow-clockwise"></i> Reintentar
+      </button>
+    </div>
+
+    <!-- No Data -->
+    <div class="chart-no-data" *ngIf="!isLoading && !hasError && metodosData.length === 0">
+      <i class="bi bi-credit-card text-muted"></i>
+      <p class="mt-2 text-muted">No hay datos de métodos de pago disponibles</p>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <div class="chart-footer" *ngIf="metodosData.length > 0">
+    <div class="popular-method" *ngIf="getMetodoMasPopular() as metodoPopular">
+      <small class="text-muted">
+        <i class="bi bi-trophy"></i>
+        Más usado: <strong>{{ metodoPopular.formaPago }}</strong> 
+        ({{ metodoPopular.porcentaje.toFixed(1) }}%)
+      </small>
+    </div>
+  </div>
+  
+</div>

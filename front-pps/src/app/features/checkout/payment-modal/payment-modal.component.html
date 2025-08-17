@@ -1,0 +1,69 @@
+<!-- Modal Backdrop -->
+<div *ngIf="showModal" class="modal-backdrop" (click)="closeModal()"></div>
+
+<!-- Modal Container -->
+<div *ngIf="showModal" class="modal-container" (click)="$event.stopPropagation()">
+  
+  <!-- Modal Header -->
+  <div class="modal-header">
+    <h5 class="modal-title">
+      <i class="bi bi-credit-card"></i> 
+      Completar Pago
+    </h5>
+    <button type="button" class="btn-close" (click)="closeModal()" [disabled]="isProcessing">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- Modal Body -->
+  <div class="modal-body">
+    
+    <!-- Resumen de compra -->
+    <div class="purchase-summary">
+      <h6><i class="bi bi-receipt"></i> Resumen de tu compra</h6>
+      <div class="summary-content">
+        <div class="total-amount">
+          <span>Total a pagar:</span>
+          <strong class="amount">${{totalAmount | number:'1.0-0'}}</strong>
+        </div>
+        <small class="text-muted">
+          <i class="bi bi-info-circle"></i> 
+          Los productos se reservan hasta el momento del retiro
+        </small>
+      </div>
+    </div>
+
+    <!-- Payment Brick Container -->
+    <div class="payment-section">
+      <h6><i class="bi bi-shield-check"></i> Datos de pago</h6>
+      
+      <!-- Container donde se renderiza el Payment Brick -->
+      <div id="modalPaymentBrick_container" class="payment-brick-container">
+        <!-- MercadoPago Payment Brick se renderiza aquí -->
+      </div>
+      
+      <!-- Loading state -->
+      <div *ngIf="isProcessing" class="processing-overlay">
+        <div class="processing-content">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Procesando pago...</span>
+          </div>
+          <p class="mt-3">Procesando tu pago...</p>
+          <small class="text-muted">No cierres esta ventana</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal Footer -->
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="closeModal()" [disabled]="isProcessing">
+      <i class="bi bi-x-circle"></i> Cancelar
+    </button>
+    <small class="text-muted">
+      Al completar el pago aceptás nuestros términos y condiciones
+    </small>
+  </div>
+
+</div>

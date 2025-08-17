@@ -1,0 +1,31 @@
+.categoria-item:hover {
+  background-color: #f8f9fa;
+}
+
+.categoria-item:last-child {
+  border-bottom: none !important;
+}
+
+/* badges de categ seleccionadas */
+.badge i {
+  font-size: 0.8em;
+}
+
+.badge i:hover {
+  color: #ffcccc;
+}
+
+/* animación suave para colapso de filtros */
+.collapse {
+  transition: all 0.3s ease;
+}
+
+/* paginacion personalizada */
+.page-link {
+  color: var(--primary-color);
+}
+
+.page-item.active .page-link {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}

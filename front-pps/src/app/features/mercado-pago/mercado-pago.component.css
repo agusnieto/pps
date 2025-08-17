@@ -1,0 +1,50 @@
+.card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+}
+
+#paymentBrick_container {
+  min-height: 400px;
+}
+
+/* Loading spinner personalizado */
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Estilos para el resultado del pago */
+.border-success {
+  border-color: #198754 !important;
+}
+
+.border-danger {
+  border-color: #dc3545 !important;
+}
+
+.bg-success {
+  background-color: #198754 !important;
+}
+
+.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+/* JSON prettifier */
+pre {
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #paymentBrick_container {
+    min-height: 300px;
+  }
+}
+
+/* Alert styling */
+.alert-info {
+  border-left: 4px solid #0dcaf0;
+}

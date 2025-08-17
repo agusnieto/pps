@@ -1,0 +1,66 @@
+<div class="stat-card" [class.loading]="isLoading" [class.error]="hasError">
+  <div class="stat-icon">
+    <i [class]="getIconClass()" [class.spinning]="isLoading"></i>
+  </div>
+  <div class="stat-content">
+    <h6>Productos</h6>
+    
+    <!-- Contenido normal -->
+    <p class="stat-number" *ngIf="!isLoading && !hasError">
+      {{ formatNumber(estadistica.totalProductosStockBajo) }}
+    </p>
+    
+    <!-- Loading -->
+    <p class="stat-number text-muted" *ngIf="isLoading">
+      <span class="loading-dots">...</span>
+    </p>
+    
+    <!-- Error -->
+    <p class="stat-number text-danger" *ngIf="hasError">
+      Error
+    </p>
+    
+    <small class="text-muted">Stock bajo</small>
+    
+    <!-- Información adicional -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalProductosStockBajo > 0">
+      <!-- Valor en riesgo -->
+      <small class="text-danger">
+        <i class="bi bi-currency-dollar"></i>
+        {{ formatCurrency(estadistica.valorInventarioEnRiesgo) }}
+      </small>
+      
+      <!-- Sin stock (crítico) -->
+      <small class="text-danger ms-2" *ngIf="estadistica.productoSinStock > 0">
+        <i class="bi bi-x-circle-fill"></i>
+        {{ estadistica.productoSinStock }} sin stock
+      </small>
+      
+      <!-- Stock crítico -->
+      <small class="text-warning ms-2" *ngIf="estadistica.productoCritico > 0">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        {{ estadistica.productoCritico }} críticos
+      </small>
+      
+      <!-- Indicador general de estado -->
+      <small [class]="'d-block mt-1 ' + getStockStatusClass()">
+        <i [class]="getStockStatusIcon()"></i>
+        {{ getStockStatusMessage() }}
+      </small>
+      
+      <!-- Marca más afectada -->
+      <small class="text-info d-block mt-1" *ngIf="estadistica.marcaMasAfectada">
+        <i class="bi bi-tag"></i>
+        {{ estadistica.marcaMasAfectada }}
+      </small>
+    </div>
+
+    <!-- Mensaje cuando todo está bien -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalProductosStockBajo === 0">
+      <small class="text-success">
+        <i class="bi bi-check-circle-fill"></i>
+        ¡Stock bajo control!
+      </small>
+    </div>
+  </div>
+</div>

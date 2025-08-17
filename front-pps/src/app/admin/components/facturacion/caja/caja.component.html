@@ -1,0 +1,370 @@
+<div class="container-fluid h-100">
+  
+  <!-- HEADER -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <h2 class="mb-0">
+        <i class="fas fa-cash-register me-2 text-success"></i>
+        Punto de Venta
+      </h2>
+      <small class="text-muted">Procesar ventas y facturación</small>
+    </div>
+  </div>
+
+  <!-- LAYOUT PRINCIPAL: Izquierda BUILD, Derecha FINISH -->
+  <div class="row h-75">
+    
+    <!-- =============== IZQUIERDA: BUILD =============== -->
+    <div class="col-lg-8 h-100 d-flex flex-column">
+      
+      <!-- AGREGAR PRODUCTOS -->
+      <div class="card mb-3">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-shopping-cart me-2"></i>
+            Agregar Productos
+          </h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="productoForm" class="row g-2">
+            <div class="col-9">
+              <input
+                type="number"
+                class="form-control"
+                formControlName="codigoProducto"
+                placeholder="Código de producto..."
+                [class.is-invalid]="productoForm.get('codigoProducto')?.invalid && productoForm.get('codigoProducto')?.touched"
+                (keydown)="onEnterProducto($event)"
+                #inputProducto>
+              <div class="invalid-feedback">
+                Ingrese un código válido
+              </div>
+            </div>
+            <div class="col-3">
+              <button
+                type="button"
+                class="btn btn-success w-100"
+                [disabled]="productoForm.invalid || cargandoProducto"
+                (click)="agregarProducto()">
+                <i class="fas fa-plus me-1"></i>
+                <span *ngIf="!cargandoProducto">Agregar</span>
+                <span *ngIf="cargandoProducto">
+                  <i class="fas fa-spinner fa-spin"></i>
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- LISTA DE PRODUCTOS -->
+      <div class="card mb-3 flex-grow-1">
+        <div class="card-header bg-light">
+          <h6 class="mb-0">
+            <i class="fas fa-list me-2"></i>
+            Productos en Factura ({{ productosEnFactura.length }})
+          </h6>
+        </div>
+        <div class="card-body p-0" style="max-height: 200px; overflow-y: auto;">
+          
+          <!-- Lista de productos -->
+          <div *ngIf="productosEnFactura.length > 0; else noProductos">
+            <div 
+              *ngFor="let producto of productosEnFactura; let i = index" 
+              class="border-bottom p-3 product-item">
+              <div class="row align-items-center">
+                <div class="col-1">
+                  <span class="badge bg-secondary">#{{ producto.productoId }}</span>
+                </div>
+                <div class="col-4">
+                  <strong>{{ getProductoNombre(producto.productoId) }}</strong>
+                  <br><small class="text-muted">Original: ${{ getPrecioOriginal(producto.productoId).toLocaleString() }}</small>
+                </div>
+                <div class="col-2">
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    [value]="producto.cantidad"
+                    min="1"
+                    (input)="actualizarCantidad(i, $any($event.target).value)"
+                    title="Cantidad">
+                </div>
+                <div class="col-2">
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    [value]="producto.precio"
+                    min="0"
+                    step="0.01"
+                    (input)="actualizarPrecio(i, $any($event.target).value)"
+                    title="Precio unitario">
+                </div>
+                <div class="col-2 text-end">
+                  <strong class="text-success">
+                    ${{ ((producto.precio || 0) * producto.cantidad).toLocaleString() }}
+                  </strong>
+                  <br><small class="text-muted">Subtotal</small>
+                </div>
+                <div class="col-1 text-end">
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="quitarProducto(i)"
+                    title="Quitar producto">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estado vacío -->
+          <ng-template #noProductos>
+            <div class="text-center py-4 text-muted">
+              <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+              <p class="mb-0">No hay productos agregados</p>
+              <small>Ingrese un código arriba para comenzar</small>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- AGREGAR REPARACIONES -->
+      <div class="card mb-3">
+        <div class="card-header bg-warning text-dark">
+          <h5 class="mb-0">
+            <i class="fas fa-tools me-2"></i>
+            Agregar Servicios
+          </h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="reparacionForm" class="row g-2">
+            <div class="col-9">
+              <input
+                type="number"
+                class="form-control"
+                formControlName="idReparacion"
+                placeholder="ID de reparación..."
+                [class.is-invalid]="reparacionForm.get('idReparacion')?.invalid && reparacionForm.get('idReparacion')?.touched"
+                (keydown)="onEnterReparacion($event)">
+              <div class="invalid-feedback">
+                Ingrese un ID válido
+              </div>
+            </div>
+            <div class="col-3">
+              <button
+                type="button"
+                class="btn btn-warning w-100"
+                [disabled]="reparacionForm.invalid"
+                (click)="agregarReparacion()">
+                <i class="fas fa-plus me-1"></i>
+                Agregar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- LISTA DE REPARACIONES -->
+      <div class="card flex-grow-1">
+        <div class="card-header bg-light">
+          <h6 class="mb-0">
+            <i class="fas fa-wrench me-2"></i>
+            Servicios en Factura ({{ reparacionesEnFactura.length }})
+          </h6>
+        </div>
+        <div class="card-body p-0" style="max-height: 150px; overflow-y: auto;">
+          
+          <!-- Lista de reparaciones -->
+          <div *ngIf="reparacionesEnFactura.length > 0; else noReparaciones">
+            <div 
+              *ngFor="let reparacionId of reparacionesEnFactura; let i = index" 
+              class="border-bottom p-3">
+              <div class="row align-items-center">
+                <div class="col-2">
+                  <span class="badge bg-warning text-dark">Rep #{{ reparacionId }}</span>
+                </div>
+                <div class="col-6">
+                  <strong>{{ getReparacionNombre(reparacionId) }}</strong>
+                  <br><small class="text-muted">Servicio técnico</small>
+                </div>
+                <div class="col-3 text-end">
+                  <strong class="text-warning">${{ getReparacionPrecio(reparacionId).toLocaleString() }}</strong>
+                  <br><small class="text-muted">Precio real</small>
+                </div>
+                <div class="col-1 text-end">
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="quitarReparacion(i)"
+                    title="Quitar servicio">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estado vacío -->
+          <ng-template #noReparaciones>
+            <div class="text-center py-4 text-muted">
+              <i class="fas fa-tools fa-2x mb-2"></i>
+              <p class="mb-0">No hay servicios agregados</p>
+              <small>Ingrese un ID de reparación arriba</small>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =============== DERECHA: FINISH =============== -->
+    <div class="col-lg-4 h-100 d-flex flex-column">
+      
+      <div class="card h-100">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-credit-card me-2"></i>
+            Procesar Pago
+          </h5>
+        </div>
+        <div class="card-body d-flex flex-column">
+          
+          <!-- FORMULARIO DE PAGO -->
+          <form [formGroup]="pagoForm" class="flex-grow-1">
+            
+            <!-- Sede -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-building me-1"></i>
+                Sede *
+              </label>
+              <select class="form-select" formControlName="sedeId">
+                <option value="">Seleccionar sede...</option>
+                <option 
+                  *ngFor="let sede of sedes" 
+                  [value]="sede.id">
+                  {{ sede.direccion }}
+                  <span *ngIf="sede.nombre !== sede.direccion"> - {{ sede.nombre }}</span>
+                </option>
+              </select>
+            </div>
+
+            <!-- Forma de Pago -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-money-bill-wave me-1"></i>
+                Forma de Pago *
+              </label>
+              <select class="form-select" formControlName="formaPagoId">
+                <option value="">Seleccionar pago...</option>
+                <option 
+                  *ngFor="let formaPago of formasPago" 
+                  [value]="formaPago.id">
+                  {{ formaPago.nombre }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Cliente (Opcional) -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-user me-1"></i>
+                Cliente (Opcional)
+              </label>
+              
+              <!-- Celular -->
+              <div class="input-group mb-2">
+                <span class="input-group-text">
+                  <i class="fas fa-mobile-alt"></i>
+                </span>
+                <input
+                  type="tel"
+                  class="form-control"
+                  formControlName="clienteCelular"
+                  placeholder="Celular del cliente...">
+              </div>
+
+              <!-- Email -->
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="fas fa-envelope"></i>
+                </span>
+                <input
+                  type="email"
+                  class="form-control"
+                  formControlName="clienteEmail"
+                  placeholder="Email del cliente..."
+                  [class.is-invalid]="pagoForm.get('clienteEmail')?.invalid && pagoForm.get('clienteEmail')?.touched">
+                <div class="invalid-feedback">
+                  Ingrese un email válido
+                </div>
+              </div>
+            </div>
+
+          </form>
+
+          <!-- TOTALES -->
+          <div class="border-top pt-3 mt-auto">
+            <div class="row mb-2" *ngIf="totalProductos > 0">
+              <div class="col-6">
+                <span class="text-muted">Productos:</span>
+              </div>
+              <div class="col-6 text-end">
+                <strong>${{ totalProductos.toLocaleString() }}</strong>
+              </div>
+            </div>
+            
+            <div class="row mb-2" *ngIf="totalServicios > 0">
+              <div class="col-6">
+                <span class="text-muted">Servicios:</span>
+              </div>
+              <div class="col-6 text-end">
+                <strong>${{ totalServicios.toLocaleString() }}</strong>
+              </div>
+            </div>
+
+            <hr class="my-2">
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <h5 class="mb-0">TOTAL:</h5>
+              </div>
+              <div class="col-6 text-end">
+                <h4 class="mb-0 text-success">
+                  ${{ totalGeneral.toLocaleString() }}
+                </h4>
+              </div>
+            </div>
+
+            <!-- BOTÓN PROCESAR -->
+            <button
+              type="button"
+              class="btn btn-success btn-lg w-100"
+              [disabled]="pagoForm.invalid || (productosEnFactura.length === 0 && reparacionesEnFactura.length === 0) || cargandoPago"
+              (click)="procesarFactura()">
+              <i class="fas fa-cash-register me-2"></i>
+              <span *ngIf="!cargandoPago">PROCESAR FACTURA</span>
+              <span *ngIf="cargandoPago">
+                <i class="fas fa-spinner fa-spin me-1"></i>
+                Procesando...
+              </span>
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ALERTAS DE ERROR -->
+  <div class="row mt-3" *ngIf="error">
+    <div class="col-12">
+      <div class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        {{ error }}
+        <button type="button" class="btn-close ms-auto" (click)="error = null"></button>
+      </div>
+    </div>
+  </div>
+
+</div>

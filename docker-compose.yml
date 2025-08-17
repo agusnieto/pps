@@ -1,0 +1,47 @@
+version: '3.9'
+services:
+  pps-be:
+    build:
+      context: ./pps
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      pps-db:
+        condition: service_healthy
+    networks:
+      - pps-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+  pps-db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_USER: 'utn'
+      MYSQL_PASSWORD: 'utn'
+      MYSQL_DATABASE: 'pps'
+      MYSQL_ROOT_PASSWORD: 'utn'
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pps-network
+
+  pps-fe:
+    build:
+      context: ./front-pps
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200"
+    depends_on:
+      - pps-be
+    networks:
+      - pps-network
+
+networks:
+  pps-network:
+

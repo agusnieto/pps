@@ -1,0 +1,37 @@
+<div class="stat-card" [class.loading]="isLoading" [class.error]="hasError">
+  <div class="stat-icon">
+    <i [class]="getIconClass()" [class.spinning]="isLoading"></i>
+  </div>
+  <div class="stat-content">
+    <h6>Total Facturas</h6>
+    
+    <!-- Contenido normal -->
+    <p class="stat-number" *ngIf="!isLoading && !hasError">
+      {{ formatNumber(estadistica.totalFacturas) }}
+    </p>
+    
+    <!-- Loading -->
+    <p class="stat-number text-muted" *ngIf="isLoading">
+      <span class="loading-dots">...</span>
+    </p>
+    
+    <!-- Error -->
+    <p class="stat-number text-danger" *ngIf="hasError">
+      Error
+    </p>
+    
+    <small class="text-muted">{{ estadistica.mesActual || 'Este mes' }}</small>
+    
+    <!-- Información adicional -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalFacturas > 0">
+      <small class="text-success">
+        <i class="bi bi-currency-dollar"></i>
+        {{ formatCurrency(estadistica.montoTotal) }}
+      </small>
+      <small class="text-info ms-2" *ngIf="estadistica.promedioFactura > 0">
+        <i class="bi bi-graph-up"></i>
+        Prom: {{ formatCurrency(estadistica.promedioFactura) }}
+      </small>
+    </div>
+  </div>
+</div>

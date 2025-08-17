@@ -1,0 +1,339 @@
+<div class="container my-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="text-center">
+        <img src="/PreguntasFrecuentes.png" alt="Contacto" class="img-fluid principal-img">
+      </h1>
+    </div>
+  </div>
+
+  <!-- Compras Online -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="icono-brand"><i class="bi bi-cart"></i> Compras Online</h2>
+      
+      <div class="custom-accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('compra1')">
+            <span>¿Cómo compro en la página?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('compra1')" [class.bi-chevron-up]="isSectionOpen('compra1')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('compra1')">
+            <div class="accordion-body">
+              Simplemente agregá productos al carrito y completá el checkout. El pago se realiza únicamente con Mercado Pago.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('compra2')">
+            <span>¿Hacen envíos a domicilio?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('compra2')" [class.bi-chevron-up]="isSectionOpen('compra2')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('compra2')">
+            <div class="accordion-body">
+              No, todas las compras se retiran en nuestro local. Horarios: Lunes a Sábados 9:00-18:00hs.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('compra3')">
+            <span>¿Cuánto tiempo tengo para retirar mi compra?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('compra3')" [class.bi-chevron-up]="isSectionOpen('compra3')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('compra3')">
+            <div class="accordion-body">
+              Tenés 60 días desde la fecha de compra.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('compra4')">
+            <span>¿Los precios incluyen IVA?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('compra4')" [class.bi-chevron-up]="isSectionOpen('compra4')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('compra4')">
+            <div class="accordion-body">
+              Sí, todos los precios mostrados ya incluyen IVA.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Reparaciones -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="icono-brand"><i class="bi bi-tools"></i> Reparaciones</h2>
+      
+      <div class="custom-accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('reparacion1')">
+            <span>¿Cómo solicito una reparación?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('reparacion1')" [class.bi-chevron-up]="isSectionOpen('reparacion1')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('reparacion1')">
+            <div class="accordion-body">
+              <ol>
+                <li>Completá el formulario online</li>
+                <li>Recibí tu código de servicio</li>
+                <li>Llevá tu instrumento al local con el código</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('reparacion2')">
+            <span>¿Cuánto cuesta la evaluación?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('reparacion2')" [class.bi-chevron-up]="isSectionOpen('reparacion2')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('reparacion2')">
+            <div class="accordion-body">
+              La evaluación y presupuesto son <strong>completamente gratuitos</strong>. Solo pagás si aceptás la reparación.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('reparacion3')">
+            <span>¿Cuánto demora una reparación?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('reparacion3')" [class.bi-chevron-up]="isSectionOpen('reparacion3')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('reparacion3')">
+            <div class="accordion-body">
+              Depende del trabajo necesario. El luthier te dará una estimación junto con el presupuesto.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('reparacion4')">
+            <span>¿Qué pasa si se daña mi instrumento durante la reparación?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('reparacion4')" [class.bi-chevron-up]="isSectionOpen('reparacion4')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('reparacion4')">
+            <div class="accordion-body">
+              Nos hacemos cargo del 100% de los daños y los reparamos sin costo adicional.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagos y Facturación -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="icono-brand"><i class="bi bi-credit-card"></i> Pagos y Facturación</h2>
+      
+      <div class="custom-accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('pago1')">
+            <span>¿Qué formas de pago aceptan?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('pago1')" [class.bi-chevron-up]="isSectionOpen('pago1')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('pago1')">
+            <div class="accordion-body">
+              Solo Mercado Pago: tarjetas de crédito, débito, transferencias y todos los métodos disponibles en su plataforma.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('pago2')">
+            <span>¿Emiten factura?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('pago2')" [class.bi-chevron-up]="isSectionOpen('pago2')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('pago2')">
+            <div class="accordion-body">
+              Sí, emitimos la factura correspondiente según la legislación vigente.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('pago3')">
+            <span>¿Hay reembolsos?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('pago3')" [class.bi-chevron-up]="isSectionOpen('pago3')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('pago3')">
+            <div class="accordion-body">
+              Los reembolsos se evalúan caso por caso en el local. Para productos defectuosos se aplica la garantía del fabricante.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter y Datos -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="icono-brand"><i class="bi bi-envelope-heart"></i> Newsletter y Datos</h2>
+      
+      <div class="custom-accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('newsletter1')">
+            <span>¿Me van a mandar spam?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('newsletter1')" [class.bi-chevron-up]="isSectionOpen('newsletter1')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('newsletter1')">
+            <div class="accordion-body">
+              No. Solo te enviamos emails si te suscribís voluntariamente al newsletter. Podés darte de baja cuando quieras.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('newsletter2')">
+            <span>¿Qué datos guardan de mí?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('newsletter2')" [class.bi-chevron-up]="isSectionOpen('newsletter2')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('newsletter2')">
+            <div class="accordion-body">
+              Solo los necesarios: teléfono, email y DNI para contactarte sobre tu compra o reparación.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('newsletter3')">
+            <span>¿Necesito crear una cuenta?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('newsletter3')" [class.bi-chevron-up]="isSectionOpen('newsletter3')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('newsletter3')">
+            <div class="accordion-body">
+              No, podés comprar y solicitar reparaciones sin registrarte.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Local y Horarios -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="icono-brand"><i class="bi bi-shop"></i> Local y Horarios</h2>
+      
+      <div class="custom-accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('local1')">
+            <span>¿Dónde están ubicados?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('local1')" [class.bi-chevron-up]="isSectionOpen('local1')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('local1')">
+            <div class="accordion-body">
+              Av. Colón 500 - Local único.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('local2')">
+            <span>¿Cuáles son los horarios?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('local2')" [class.bi-chevron-up]="isSectionOpen('local2')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('local2')">
+            <div class="accordion-body">
+              Lunes a Sábados de 9:00 a 18:00hs. Cerrado domingos y feriados.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('local3')">
+            <span>¿Puedo ver los productos antes de comprar online?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('local3')" [class.bi-chevron-up]="isSectionOpen('local3')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('local3')">
+            <div class="accordion-body">
+              ¡Por supuesto! Podés visitar nuestro local y ver todo en persona antes de decidir.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- General -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="icono-brand"><i class="bi bi-music-note-beamed"></i> General</h2>
+      
+      <div class="custom-accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('general1')">
+            <span>¿Tienen stock de todo lo que aparece en la página?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('general1')" [class.bi-chevron-up]="isSectionOpen('general1')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('general1')">
+            <div class="accordion-body">
+              Los productos están sujetos a disponibilidad. Te contactamos si hay algún inconveniente con el stock.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('general2')">
+            <span>¿Hacen descuentos por cantidad?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('general2')" [class.bi-chevron-up]="isSectionOpen('general2')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('general2')">
+            <div class="accordion-body">
+              Consultanos en el local para compras mayoristas o descuentos especiales.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" (click)="toggleSection('general3')">
+            <span>¿Atienden consultas por WhatsApp?</span>
+            <i class="bi" [class.bi-chevron-down]="!isSectionOpen('general3')" [class.bi-chevron-up]="isSectionOpen('general3')"></i>
+          </div>
+          <div class="accordion-content" [class.show]="isSectionOpen('general3')">
+            <div class="accordion-body">
+              Sí, nos comunicamos por WhatsApp principalmente para temas de reparaciones y consultas urgentes.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Footer Call to Action -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card bg-light">
+        <div class="card-body text-center">
+          <h5 class="icono-brand">
+            <i class="bi bi-chat-dots"></i>
+            ¿Alguna otra pregunta?
+          </h5>
+          <p class="mb-3">¡Estamos para ayudarte!</p>
+          <a routerLink="/contacto" class="btn btn-dark">
+            <i class="bi bi-envelope"></i> Contactanos
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>

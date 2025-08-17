@@ -1,0 +1,93 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <h2><i class="fas fa-envelope text-primary"></i> Enviar Newsletter</h2>
+      <p class="text-muted">
+        <i class="fas fa-users text-info"></i>
+        Envía mensajes a todos los suscriptores del newsletter
+      </p>
+      <hr>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-edit"></i>
+            Crear Newsletter
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="mensaje" class="form-label">
+              <i class="fas fa-comment-alt text-secondary"></i> 
+              Mensaje del Newsletter
+            </label>
+            <textarea 
+              id="mensaje"
+              class="form-control" 
+              rows="8"
+              placeholder="Escribe aquí el mensaje que quieres enviar a todos los suscriptores..."
+              [(ngModel)]="mensaje"
+              [disabled]="enviando">
+            </textarea>
+            <div class="form-text">
+              <i class="fas fa-info-circle text-info"></i>
+              El mensaje se enviará como texto plano a todos los suscriptores activos
+            </div>
+          </div>
+          
+          <div class="d-grid">
+            <button 
+              class="btn btn-success btn-lg" 
+              (click)="enviarNewsletter()"
+              [disabled]="!mensaje.trim() || enviando">
+              <i class="fas fa-paper-plane" *ngIf="!enviando"></i>
+              <i class="fas fa-spinner fa-spin" *ngIf="enviando"></i>
+              {{ enviando ? 'Enviando Newsletter...' : 'Enviar Newsletter' }}
+            </button>
+          </div>
+          
+          <div *ngIf="enviando" class="text-center mt-3">
+            <small class="text-muted">
+              <i class="fas fa-clock"></i>
+              Por favor espera mientras se envían los emails...
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Success Simple -->
+<div *ngIf="showSuccessModal" 
+     style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+            background: rgba(0,0,0,0.5); z-index: 9999; 
+            display: flex; align-items: center; justify-content: center;" 
+     (click)="cerrarSuccessModal()">
+
+  <div class="bg-white rounded shadow-lg" 
+       style="max-width: 400px; width: 90%; overflow: hidden;"
+       (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="text-center p-4 bg-success text-white">
+      <i class="fas fa-check-circle" style="font-size: 3rem;"></i>
+      <h5 class="mt-2 mb-0">¡Newsletter Enviado!</h5>
+    </div>
+
+    <!-- Body -->
+    <div class="p-4 text-center">
+      <p class="mb-3">
+        <i class="fas fa-envelope-open text-success"></i>
+        El newsletter se ha enviado exitosamente a todos los suscriptores
+      </p>
+      <button type="button" class="btn btn-success" (click)="cerrarSuccessModal()">
+        <i class="fas fa-thumbs-up"></i> Perfecto
+      </button>
+    </div>
+  </div>
+</div>

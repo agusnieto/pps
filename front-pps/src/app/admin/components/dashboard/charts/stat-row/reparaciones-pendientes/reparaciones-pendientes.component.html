@@ -1,0 +1,61 @@
+<div class="stat-card" [class.loading]="isLoading" [class.error]="hasError">
+  <div class="stat-icon">
+    <i [class]="getIconClass()" [class.spinning]="isLoading"></i>
+  </div>
+  <div class="stat-content">
+    <h6>Reparaciones</h6>
+    
+    <!-- Contenido normal -->
+    <p class="stat-number" *ngIf="!isLoading && !hasError">
+      {{ formatNumber(estadistica.totalPendientes) }}
+    </p>
+    
+    <!-- Loading -->
+    <p class="stat-number text-muted" *ngIf="isLoading">
+      <span class="loading-dots">...</span>
+    </p>
+    
+    <!-- Error -->
+    <p class="stat-number text-danger" *ngIf="hasError">
+      Error
+    </p>
+    
+    <small class="text-muted">Pendientes</small>
+    
+    <!-- Información adicional -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalPendientes > 0">
+      <!-- Valor total pendiente -->
+      <small class="text-info">
+        <i class="bi bi-currency-dollar"></i>
+        {{ formatCurrency(estadistica.valorTotalPendiente) }}
+      </small>
+      
+      <!-- Tiempo promedio de espera -->
+      <small class="text-primary ms-2">
+        <i class="bi bi-clock"></i>
+        Prom: {{ formatDays(estadistica.tiempoPromedioEspera) }}
+      </small>
+      
+      <!-- Indicador de urgencia -->
+      <small [class]="'ms-2 ' + getUrgencyClass()" *ngIf="estadistica.reparacionMasAntigua > 0">
+        <i class="bi bi-exclamation-circle" *ngIf="estadistica.reparacionMasAntigua > 7"></i>
+        <i class="bi bi-clock-history" *ngIf="estadistica.reparacionMasAntigua <= 7"></i>
+        {{ getUrgencyMessage() }}
+      </small>
+      
+      <!-- Luthier más ocupado -->
+      <small class="text-warning d-block mt-1" *ngIf="estadistica.luthierMasOcupado">
+        <i class="bi bi-person-gear"></i>
+        {{ estadistica.luthierMasOcupado }}
+      </small>
+    </div>
+
+    <!-- Mensaje cuando no hay pendientes -->
+    <div class="stat-extra" *ngIf="!isLoading && !hasError && estadistica.totalPendientes === 0">
+      <small class="text-success">
+        <i class="bi bi-check-circle"></i>
+        ¡Todo al día!
+      </small>
+    </div>
+  </div>
+</div>
